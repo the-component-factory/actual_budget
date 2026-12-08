@@ -1,0 +1,42 @@
+# serializer version: 1
+# name: test_diagnostics
+  dict({
+    'accounts': list([
+      dict({
+        'closed': False,
+        'off_budget': False,
+      }),
+      dict({
+        'closed': False,
+        'off_budget': True,
+      }),
+      dict({
+        'closed': True,
+        'off_budget': False,
+      }),
+    ]),
+    'budget_type': 'envelope',
+    'categories': list([
+      dict({
+        'hidden': False,
+        'is_income': False,
+      }),
+      dict({
+        'hidden': True,
+        'is_income': False,
+      }),
+      dict({
+        'hidden': False,
+        'is_income': True,
+      }),
+    ]),
+    'currency': 'EUR',
+    'entry_data': dict({
+      'api_key': '**REDACTED**',
+      'file_id': '1c46b3cb-6a1b-4a39-8e24-1ec6b1d9e0a3',
+      'url': '**REDACTED**',
+      'verify_ssl': True,
+    }),
+    'version': '26.12.0',
+  })
+# ---
