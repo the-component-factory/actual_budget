@@ -9,7 +9,7 @@ dev = [
     "aioactualbudget==1.0.0",
     "mypy==2.4.1",
     "pytest-cov==7.1.0",
-    "pytest-homeassistant==2026.12.0",
+    "pytest-homeassistant==2026.12.1",
     "ruff==0.17.6",
 ]
 
