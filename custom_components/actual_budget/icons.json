@@ -12,6 +12,9 @@
       },
       "category_spent": {
         "default": "mdi:cash-minus"
+      },
+      "total_balance": {
+        "default": "mdi:cash-multiple"
       }
     }
   }

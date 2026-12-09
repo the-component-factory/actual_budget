@@ -4,12 +4,23 @@ A Home Assistant custom integration for [Actual Budget](https://actualbudget.org
 
 ## Features
 
-Home Assistant adds a service device for each Actual budget, with these sensors:
+Home Assistant adds a service device for each Actual budget. Each open account and each category gets its own device below the budget device.
 
-- **\<Account\> balance**: the balance of each open account, on-budget and off-budget.
-- **\<Category\> budgeted**: the amount that you budgeted for the category in the current month.
-- **\<Category\> spent**: the sum of the transactions of the category in the current month. Spending is negative.
-- **\<Category\> balance**: the money that is left in the category. This is the **Balance** column of the budget in Actual. It includes the money that rolls over from earlier months.
+The budget device has this sensor:
+
+- **Total balance**: the sum of the balances of all open accounts, on-budget and off-budget. This is **All accounts** in Actual.
+
+Each account device has this sensor:
+
+- **Balance**: the balance of the account.
+
+Each category device has these sensors:
+
+- **Budgeted**: the amount that you budgeted for the category in the current month. Disabled by default.
+- **Spent**: the sum of the transactions of the category in the current month. Spending is negative. Disabled by default.
+- **Balance**: the money that is left in the category. This is the **Balance** column of the budget in Actual. It includes the money that rolls over from earlier months.
+
+All sensors are diagnostic entities. Home Assistant does not add them to the default dashboard.
 
 The sensors use the currency that you set in Actual. When the budget has no currency, they use the currency of Home Assistant.
 
@@ -66,7 +77,7 @@ The integration needs Actual 26.12.0 or newer, which added API keys.
 
 ## Examples
 
-The entity IDs below are for a budget named "My Budget" with the account "Checking" and the category "Groceries". Your entity IDs use the names of your budget, accounts and categories.
+The entity IDs below are for a budget named "My Budget" with the category "Groceries". Your entity IDs use the names of your budget, accounts and categories.
 
 ### Send a notification when a category is overspent
 
@@ -100,9 +111,9 @@ max: 500
 
 - The integration does not show income categories, because Actual does not budget income in an envelope budget.
 - The category sensors show the current month in the time zone of Home Assistant.
-- When you rename an account or a category in Actual, the integration reloads to give the sensors the new name. The entity IDs stay the same.
+- When you rename an account or a category in Actual, the integration renames its device. The entity IDs stay the same.
 - The sensors of a hidden category are disabled by default. A category that you hide after setup keeps its sensors.
-- A closed account has no sensor. When you close an account, the integration removes its sensor.
+- A closed account has no device. When you close or delete an account, or delete a category, the integration removes its device and sensors.
 - The integration downloads the full budget at each restart of Home Assistant. A large budget takes more time to load.
 - The integration does not support Actual servers without API keys, such as older versions, and it does not sign in with a password or OpenID.
 

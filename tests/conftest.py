@@ -56,7 +56,7 @@ def make_month(
                 name="Savings",
                 off_budget=False,
                 closed=True,
-                balance=Decimal("0.00"),
+                balance=Decimal("100.00"),
             ),
         },
         categories={

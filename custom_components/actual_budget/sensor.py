@@ -11,14 +11,14 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.const import Platform
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import DOMAIN
 from .coordinator import ActualBudgetConfigEntry, ActualBudgetCoordinator
-from .entity import ActualBudgetEntity
+from .entity import ActualBudgetEntity, ActualBudgetItemEntity
 
 # The coordinator updates all entities at once.
 PARALLEL_UPDATES = 0
@@ -35,11 +35,13 @@ CATEGORY_SENSORS = (
     ActualBudgetCategorySensorEntityDescription(
         key="budgeted",
         translation_key="category_budgeted",
+        entity_registry_enabled_default=False,
         value_fn=lambda category: category.budgeted,
     ),
     ActualBudgetCategorySensorEntityDescription(
         key="spent",
         translation_key="category_spent",
+        entity_registry_enabled_default=False,
         value_fn=lambda category: category.spent,
     ),
     ActualBudgetCategorySensorEntityDescription(
@@ -75,8 +77,8 @@ def _account_key(account_id: str) -> str:
     return f"account_{account_id}"
 
 
-def _category_key(category_id: str, sensor: str) -> str:
-    return f"category_{category_id}_{sensor}"
+def _category_key(category_id: str) -> str:
+    return f"category_{category_id}"
 
 
 async def async_setup_entry(
@@ -86,32 +88,37 @@ async def async_setup_entry(
 ) -> None:
     """Set up the sensors of a budget."""
     coordinator = entry.runtime_data
-    entity_registry = er.async_get(hass)
+    device_registry = dr.async_get(hass)
     known_accounts: dict[str, str] = {}
     known_categories: dict[str, str] = {}
 
-    def _remove(key: str) -> None:
-        if entity_id := entity_registry.async_get_entity_id(
-            Platform.SENSOR, DOMAIN, f"{entry.unique_id}_{key}"
-        ):
-            entity_registry.async_remove(entity_id)
+    def _child_device(device_key: str) -> dr.ChildDeviceEntry | None:
+        return device_registry.async_get_child_device_by_identifier(
+            (DOMAIN, device_key), entry.entry_id
+        )
+
+    def _sync_devices(
+        known: dict[str, str], current: dict[str, str], key: Callable[[str], str]
+    ) -> None:
+        # The devices get their names from Actual.
+        for item_id, name in current.items():
+            if (
+                item_id in known
+                and known[item_id] != name
+                and (device := _child_device(key(item_id)))
+            ):
+                device_registry.async_update_child_device(device.id, name=name)
+        # Removing a device also removes its entities.
+        for item_id in known.keys() - current.keys():
+            if device := _child_device(key(item_id)):
+                device_registry.async_remove_device(device.id)
 
     @callback
     def _async_update() -> None:
         accounts = _accounts(coordinator.data)
         categories = _categories(coordinator.data)
-        # The names of the entities come from Actual. A reload gives the
-        # entities the new name.
-        if any(
-            known.get(item_id, name) != name
-            for known, current in (
-                (known_accounts, accounts),
-                (known_categories, categories),
-            )
-            for item_id, name in current.items()
-        ):
-            hass.config_entries.async_schedule_reload(entry.entry_id)
-            return
+        _sync_devices(known_accounts, accounts, _account_key)
+        _sync_devices(known_categories, categories, _category_key)
 
         entities: list[SensorEntity] = [
             ActualBudgetAccountSensor(coordinator, account_id, name)
@@ -126,17 +133,12 @@ async def async_setup_entry(
         )
         async_add_entities(entities)
 
-        for account_id in known_accounts.keys() - accounts.keys():
-            _remove(_account_key(account_id))
-        for category_id in known_categories.keys() - categories.keys():
-            for description in CATEGORY_SENSORS:
-                _remove(_category_key(category_id, description.key))
-
         known_accounts.clear()
         known_accounts.update(accounts)
         known_categories.clear()
         known_categories.update(categories)
 
+    async_add_entities([ActualBudgetTotalSensor(coordinator)])
     _async_update()
     entry.async_on_unload(coordinator.async_add_listener(_async_update))
 
@@ -145,6 +147,7 @@ class ActualBudgetSensor(ActualBudgetEntity, SensorEntity):
     """Base class for the money sensors of a budget."""
 
     _attr_device_class = SensorDeviceClass.MONETARY
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_state_class = SensorStateClass.TOTAL
     _attr_suggested_display_precision = 2
 
@@ -154,7 +157,36 @@ class ActualBudgetSensor(ActualBudgetEntity, SensorEntity):
         return self.coordinator.data.currency or self.hass.config.currency
 
 
-class ActualBudgetAccountSensor(ActualBudgetSensor):
+class ActualBudgetTotalSensor(ActualBudgetSensor):
+    """The total balance of the open accounts."""
+
+    _attr_translation_key = "total_balance"
+
+    def __init__(self, coordinator: ActualBudgetCoordinator) -> None:
+        """Initialize the sensor."""
+        super().__init__(coordinator, "total_balance")
+
+    @property
+    def native_value(self) -> Decimal:
+        """Return the sum of the balances of the open accounts.
+
+        This is "All accounts" in Actual. It includes off-budget accounts.
+        """
+        return sum(
+            (
+                account.balance
+                for account in self.coordinator.data.accounts.values()
+                if not account.closed
+            ),
+            Decimal(0),
+        )
+
+
+class ActualBudgetItemSensor(ActualBudgetItemEntity, ActualBudgetSensor):
+    """Base class for the money sensors of an account or a category."""
+
+
+class ActualBudgetAccountSensor(ActualBudgetItemSensor):
     """The balance of an account."""
 
     _attr_translation_key = "account_balance"
@@ -163,9 +195,10 @@ class ActualBudgetAccountSensor(ActualBudgetSensor):
         self, coordinator: ActualBudgetCoordinator, account_id: str, name: str
     ) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, _account_key(account_id))
+        super().__init__(
+            coordinator, _account_key(account_id), _account_key(account_id), name
+        )
         self.account_id = account_id
-        self._attr_translation_placeholders = {"account": name}
 
     @property
     def available(self) -> bool:
@@ -178,7 +211,7 @@ class ActualBudgetAccountSensor(ActualBudgetSensor):
         return self.coordinator.data.accounts[self.account_id].balance
 
 
-class ActualBudgetCategorySensor(ActualBudgetSensor):
+class ActualBudgetCategorySensor(ActualBudgetItemSensor):
     """A figure of a category in the current month."""
 
     entity_description: ActualBudgetCategorySensorEntityDescription
@@ -191,13 +224,18 @@ class ActualBudgetCategorySensor(ActualBudgetSensor):
         name: str,
     ) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, _category_key(category_id, description.key))
+        super().__init__(
+            coordinator,
+            f"{_category_key(category_id)}_{description.key}",
+            _category_key(category_id),
+            name,
+        )
         self.entity_description = description
         self.category_id = category_id
-        self._attr_translation_placeholders = {"category": name}
         # Actual hides a hidden category in the budget.
-        self._attr_entity_registry_enabled_default = not (
-            coordinator.data.categories[category_id].hidden
+        self._attr_entity_registry_enabled_default = (
+            description.entity_registry_enabled_default
+            and not coordinator.data.categories[category_id].hidden
         )
 
     @property

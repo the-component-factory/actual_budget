@@ -61,16 +61,12 @@ rules:
   docs-supported-functions: done
   docs-troubleshooting: done
   docs-use-cases: done
-  dynamic-devices:
-    status: exempt
-    comment: Each config entry has one service device. The integration adds and removes the entities of accounts and categories.
-  entity-category:
-    status: exempt
-    comment: All entities are primary entities. They show the money of the budget.
+  dynamic-devices: done
+  entity-category: done
   entity-device-class: done
   entity-disabled-by-default:
     status: done
-    comment: The sensors of hidden categories are disabled by default.
+    comment: The budgeted and spent sensors, and the sensors of hidden categories, are disabled by default.
   entity-translations: done
   exception-translations: done
   icon-translations: done
@@ -78,9 +74,7 @@ rules:
   repair-issues:
     status: exempt
     comment: The integration has no problems that the user can repair, other than the reauthentication flow.
-  stale-devices:
-    status: exempt
-    comment: Each config entry has one service device. The integration removes the entities of deleted accounts and categories.
+  stale-devices: done
 
   # Platinum
   async-dependency: done

@@ -32,6 +32,8 @@ class ActualBudgetCoordinator(DataUpdateCoordinator[BudgetMonth]):
     config_entry: ActualBudgetConfigEntry
     budget: Budget | None = None
     version: str
+    # The ID of the budget device. The accounts and categories are its children.
+    device_id: str
 
     def __init__(
         self,
