@@ -9,7 +9,7 @@ from aioactualbudget import Account, ActualBudgetConnectionError
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 import pytest
 from pytest_homeassistant.common import (
     MockConfigEntry,
@@ -17,6 +17,8 @@ from pytest_homeassistant.common import (
     snapshot_platform,
 )
 from syrupy.assertion import SnapshotAssertion
+
+from custom_components.actual_budget.const import DOMAIN
 
 from . import setup_integration
 from .conftest import make_month
@@ -49,11 +51,16 @@ async def test_hidden_category(
     mock_config_entry: MockConfigEntry,
     entity_registry: er.EntityRegistry,
 ) -> None:
-    """Test that the sensors of a hidden category are disabled."""
+    """Test the sensors that are disabled by default."""
     await setup_integration(hass, mock_config_entry)
-    entry = entity_registry.async_get("sensor.my_budget_gifts_balance")
-    assert entry is not None
-    assert entry.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+    for entity_id in (
+        "sensor.my_budget_gifts_balance",
+        "sensor.my_budget_groceries_budgeted",
+        "sensor.my_budget_groceries_spent",
+    ):
+        entry = entity_registry.async_get(entity_id)
+        assert entry is not None
+        assert entry.disabled_by is er.RegistryEntryDisabler.INTEGRATION
     assert hass.states.get(GROCERIES_BALANCE) is not None
 
 
@@ -95,9 +102,10 @@ async def test_new_and_removed_items(
     mock_config_entry: MockConfigEntry,
     mock_budget: MagicMock,
     entity_registry: er.EntityRegistry,
+    device_registry: dr.DeviceRegistry,
     freezer: FrozenDateTimeFactory,
 ) -> None:
-    """Test that new accounts get sensors, and gone items lose them."""
+    """Test that new accounts get devices, and gone items lose them."""
     await setup_integration(hass, mock_config_entry)
     assert hass.states.get("sensor.my_budget_savings_balance") is None
 
@@ -126,6 +134,14 @@ async def test_new_and_removed_items(
     assert hass.states.get(CHECKING) is None
     assert entity_registry.async_get(GROCERIES_BALANCE) is None
     assert entity_registry.async_get("sensor.my_budget_groceries_spent") is None
+    for key in ("account_checking", "category_food"):
+        assert (
+            device_registry.async_get_child_device_by_identifier(
+                (DOMAIN, key), mock_config_entry.entry_id
+            )
+            is None
+        )
+    assert hass.states.get("sensor.my_budget_total_balance").state == "-198750.00"
 
 
 @pytest.mark.usefixtures("mock_actual_client")
@@ -133,9 +149,10 @@ async def test_renamed_category(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,
     mock_budget: MagicMock,
+    device_registry: dr.DeviceRegistry,
     freezer: FrozenDateTimeFactory,
 ) -> None:
-    """Test that a renamed category reloads the entry with the new name."""
+    """Test that a renamed category renames its device."""
     await setup_integration(hass, mock_config_entry)
     month = make_month()
     categories = {
@@ -145,7 +162,11 @@ async def test_renamed_category(
     mock_budget.get_month.return_value = replace(month, categories=categories)
     await _poll(hass, freezer)
 
+    device = device_registry.async_get_child_device_by_identifier(
+        (DOMAIN, "category_food"), mock_config_entry.entry_id
+    )
+    assert device is not None
+    assert device.name == "Food"
     state = hass.states.get(GROCERIES_BALANCE)
     assert state is not None
-    assert state.attributes["friendly_name"] == "My Budget Food balance"
-    assert mock_budget.close.call_count == 1
+    assert state.attributes["friendly_name"] == "Food Balance"

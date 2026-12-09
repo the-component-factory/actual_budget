@@ -91,16 +91,19 @@
   "entity": {
     "sensor": {
       "account_balance": {
-        "name": "{account} balance"
+        "name": "Balance"
       },
       "category_balance": {
-        "name": "{category} balance"
+        "name": "Balance"
       },
       "category_budgeted": {
-        "name": "{category} budgeted"
+        "name": "Budgeted"
       },
       "category_spent": {
-        "name": "{category} spent"
+        "name": "Spent"
+      },
+      "total_balance": {
+        "name": "Total balance"
       }
     }
   },

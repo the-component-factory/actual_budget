@@ -11,10 +11,10 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('actual_budget', '1c46b3cb-6a1b-4a39-8e24-1ec6b1d9e0a3')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('actual_budget', 'account_checking')]>,
     'disabled_by': None,
     'domain': 'sensor',
-    'entity_category': None,
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
     'entity_id': 'sensor.my_budget_checking_balance',
     'has_entity_name': True,
     'hidden_by': None,
@@ -23,7 +23,7 @@
     'labels': set({
     }),
     'name': None,
-    'object_id_base': 'Checking balance',
+    'object_id_base': 'Balance',
     'options': dict({
       'sensor': dict({
         'suggested_display_precision': 2,
@@ -31,7 +31,7 @@
     }),
     'original_device_class': <SensorDeviceClass.MONETARY: 'monetary'>,
     'original_icon': None,
-    'original_name': 'Checking balance',
+    'original_name': 'Balance',
     'platform': 'actual_budget',
     'previous_unique_id': None,
     'suggested_object_id': None,
@@ -45,7 +45,7 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'monetary',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'My Budget Checking balance',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Checking Balance',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'EUR',
     }),
@@ -69,10 +69,10 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('actual_budget', '1c46b3cb-6a1b-4a39-8e24-1ec6b1d9e0a3')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('actual_budget', 'category_gifts')]>,
     'disabled_by': None,
     'domain': 'sensor',
-    'entity_category': None,
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
     'entity_id': 'sensor.my_budget_gifts_balance',
     'has_entity_name': True,
     'hidden_by': None,
@@ -81,7 +81,7 @@
     'labels': set({
     }),
     'name': None,
-    'object_id_base': 'Gifts balance',
+    'object_id_base': 'Balance',
     'options': dict({
       'sensor': dict({
         'suggested_display_precision': 2,
@@ -89,7 +89,7 @@
     }),
     'original_device_class': <SensorDeviceClass.MONETARY: 'monetary'>,
     'original_icon': None,
-    'original_name': 'Gifts balance',
+    'original_name': 'Balance',
     'platform': 'actual_budget',
     'previous_unique_id': None,
     'suggested_object_id': None,
@@ -103,7 +103,7 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'monetary',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'My Budget Gifts balance',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Gifts Balance',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'EUR',
     }),
@@ -127,10 +127,10 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('actual_budget', '1c46b3cb-6a1b-4a39-8e24-1ec6b1d9e0a3')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('actual_budget', 'category_gifts')]>,
     'disabled_by': None,
     'domain': 'sensor',
-    'entity_category': None,
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
     'entity_id': 'sensor.my_budget_gifts_budgeted',
     'has_entity_name': True,
     'hidden_by': None,
@@ -139,7 +139,7 @@
     'labels': set({
     }),
     'name': None,
-    'object_id_base': 'Gifts budgeted',
+    'object_id_base': 'Budgeted',
     'options': dict({
       'sensor': dict({
         'suggested_display_precision': 2,
@@ -147,7 +147,7 @@
     }),
     'original_device_class': <SensorDeviceClass.MONETARY: 'monetary'>,
     'original_icon': None,
-    'original_name': 'Gifts budgeted',
+    'original_name': 'Budgeted',
     'platform': 'actual_budget',
     'previous_unique_id': None,
     'suggested_object_id': None,
@@ -161,7 +161,7 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'monetary',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'My Budget Gifts budgeted',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Gifts Budgeted',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'EUR',
     }),
@@ -185,10 +185,10 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('actual_budget', '1c46b3cb-6a1b-4a39-8e24-1ec6b1d9e0a3')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('actual_budget', 'category_gifts')]>,
     'disabled_by': None,
     'domain': 'sensor',
-    'entity_category': None,
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
     'entity_id': 'sensor.my_budget_gifts_spent',
     'has_entity_name': True,
     'hidden_by': None,
@@ -197,7 +197,7 @@
     'labels': set({
     }),
     'name': None,
-    'object_id_base': 'Gifts spent',
+    'object_id_base': 'Spent',
     'options': dict({
       'sensor': dict({
         'suggested_display_precision': 2,
@@ -205,7 +205,7 @@
     }),
     'original_device_class': <SensorDeviceClass.MONETARY: 'monetary'>,
     'original_icon': None,
-    'original_name': 'Gifts spent',
+    'original_name': 'Spent',
     'platform': 'actual_budget',
     'previous_unique_id': None,
     'suggested_object_id': None,
@@ -219,7 +219,7 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'monetary',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'My Budget Gifts spent',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Gifts Spent',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'EUR',
     }),
@@ -243,10 +243,10 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('actual_budget', '1c46b3cb-6a1b-4a39-8e24-1ec6b1d9e0a3')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('actual_budget', 'category_food')]>,
     'disabled_by': None,
     'domain': 'sensor',
-    'entity_category': None,
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
     'entity_id': 'sensor.my_budget_groceries_balance',
     'has_entity_name': True,
     'hidden_by': None,
@@ -255,7 +255,7 @@
     'labels': set({
     }),
     'name': None,
-    'object_id_base': 'Groceries balance',
+    'object_id_base': 'Balance',
     'options': dict({
       'sensor': dict({
         'suggested_display_precision': 2,
@@ -263,7 +263,7 @@
     }),
     'original_device_class': <SensorDeviceClass.MONETARY: 'monetary'>,
     'original_icon': None,
-    'original_name': 'Groceries balance',
+    'original_name': 'Balance',
     'platform': 'actual_budget',
     'previous_unique_id': None,
     'suggested_object_id': None,
@@ -277,7 +277,7 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'monetary',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'My Budget Groceries balance',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Groceries Balance',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'EUR',
     }),
@@ -301,10 +301,10 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('actual_budget', '1c46b3cb-6a1b-4a39-8e24-1ec6b1d9e0a3')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('actual_budget', 'category_food')]>,
     'disabled_by': None,
     'domain': 'sensor',
-    'entity_category': None,
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
     'entity_id': 'sensor.my_budget_groceries_budgeted',
     'has_entity_name': True,
     'hidden_by': None,
@@ -313,7 +313,7 @@
     'labels': set({
     }),
     'name': None,
-    'object_id_base': 'Groceries budgeted',
+    'object_id_base': 'Budgeted',
     'options': dict({
       'sensor': dict({
         'suggested_display_precision': 2,
@@ -321,7 +321,7 @@
     }),
     'original_device_class': <SensorDeviceClass.MONETARY: 'monetary'>,
     'original_icon': None,
-    'original_name': 'Groceries budgeted',
+    'original_name': 'Budgeted',
     'platform': 'actual_budget',
     'previous_unique_id': None,
     'suggested_object_id': None,
@@ -335,7 +335,7 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'monetary',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'My Budget Groceries budgeted',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Groceries Budgeted',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'EUR',
     }),
@@ -359,10 +359,10 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('actual_budget', '1c46b3cb-6a1b-4a39-8e24-1ec6b1d9e0a3')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('actual_budget', 'category_food')]>,
     'disabled_by': None,
     'domain': 'sensor',
-    'entity_category': None,
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
     'entity_id': 'sensor.my_budget_groceries_spent',
     'has_entity_name': True,
     'hidden_by': None,
@@ -371,7 +371,7 @@
     'labels': set({
     }),
     'name': None,
-    'object_id_base': 'Groceries spent',
+    'object_id_base': 'Spent',
     'options': dict({
       'sensor': dict({
         'suggested_display_precision': 2,
@@ -379,7 +379,7 @@
     }),
     'original_device_class': <SensorDeviceClass.MONETARY: 'monetary'>,
     'original_icon': None,
-    'original_name': 'Groceries spent',
+    'original_name': 'Spent',
     'platform': 'actual_budget',
     'previous_unique_id': None,
     'suggested_object_id': None,
@@ -393,7 +393,7 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'monetary',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'My Budget Groceries spent',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Groceries Spent',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'EUR',
     }),
@@ -417,10 +417,10 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('actual_budget', '1c46b3cb-6a1b-4a39-8e24-1ec6b1d9e0a3')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('actual_budget', 'account_mortgage')]>,
     'disabled_by': None,
     'domain': 'sensor',
-    'entity_category': None,
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
     'entity_id': 'sensor.my_budget_mortgage_balance',
     'has_entity_name': True,
     'hidden_by': None,
@@ -429,7 +429,7 @@
     'labels': set({
     }),
     'name': None,
-    'object_id_base': 'Mortgage balance',
+    'object_id_base': 'Balance',
     'options': dict({
       'sensor': dict({
         'suggested_display_precision': 2,
@@ -437,7 +437,7 @@
     }),
     'original_device_class': <SensorDeviceClass.MONETARY: 'monetary'>,
     'original_icon': None,
-    'original_name': 'Mortgage balance',
+    'original_name': 'Balance',
     'platform': 'actual_budget',
     'previous_unique_id': None,
     'suggested_object_id': None,
@@ -451,7 +451,7 @@
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'monetary',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'My Budget Mortgage balance',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Mortgage Balance',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'EUR',
     }),
@@ -461,5 +461,63 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '-198800.00',
+  })
+# ---
+# name: test_entities[sensor.my_budget_total_balance-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('actual_budget', '1c46b3cb-6a1b-4a39-8e24-1ec6b1d9e0a3')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+    'entity_id': 'sensor.my_budget_total_balance',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Total balance',
+    'options': dict({
+      'sensor': dict({
+        'suggested_display_precision': 2,
+      }),
+    }),
+    'original_device_class': <SensorDeviceClass.MONETARY: 'monetary'>,
+    'original_icon': None,
+    'original_name': 'Total balance',
+    'platform': 'actual_budget',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'total_balance',
+    'unique_id': '1c46b3cb-6a1b-4a39-8e24-1ec6b1d9e0a3_total_balance',
+    'unit_of_measurement': 'EUR',
+  })
+# ---
+# name: test_entities[sensor.my_budget_total_balance-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'monetary',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'My Budget Total balance',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL: 'total'>,
+      <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'EUR',
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.my_budget_total_balance',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '-189050.00',
   })
 # ---
