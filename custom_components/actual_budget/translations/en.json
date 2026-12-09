@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Enter the URL of the Actual server and an API key of the budget. To create an API key, open Actual, go to Settings > Security > API keys, and create a key for the budget. API keys need Actual 26.12.0 or newer.",
+        "data": {
+          "url": "URL",
+          "api_key": "API key"
+        },
+        "data_description": {
+          "url": "The address of the Actual server, for example http://192.168.1.2:5006.",
+          "api_key": "An API key from the security settings of Actual."
+        },
+        "sections": {
+          "advanced_settings": {
+            "name": "Advanced settings",
+            "data": {
+              "verify_ssl": "Verify SSL certificate"
+            },
+            "data_description": {
+              "verify_ssl": "Turn this off if the Actual server uses HTTPS with a self-signed certificate."
+            }
+          }
+        }
+      },
+      "budget": {
+        "description": "The API key has access to more than one budget. Select the budget to add.",
+        "data": {
+          "file_id": "Budget"
+        },
+        "data_description": {
+          "file_id": "Add the integration again for each other budget."
+        }
+      },
+      "encryption": {
+        "description": "The budget {name} is encrypted. Enter its encryption password.",
+        "data": {
+          "encryption_password": "Encryption password"
+        },
+        "data_description": {
+          "encryption_password": "The password that you set when you turned on end-to-end encryption in Actual."
+        }
+      },
+      "reauth_confirm": {
+        "description": "Actual rejected the API key or the encryption password of {name}. Enter a new API key.",
+        "data": {
+          "api_key": "API key",
+          "encryption_password": "Encryption password"
+        },
+        "data_description": {
+          "api_key": "An API key from the security settings of Actual.",
+          "encryption_password": "Only for an encrypted budget: the password that you set when you turned on end-to-end encryption in Actual."
+        }
+      },
+      "reconfigure": {
+        "description": "Change the URL of the Actual server for {name}.",
+        "data": {
+          "url": "URL"
+        },
+        "data_description": {
+          "url": "The address of the Actual server, for example http://192.168.1.2:5006."
+        },
+        "sections": {
+          "advanced_settings": {
+            "name": "Advanced settings",
+            "data": {
+              "verify_ssl": "Verify SSL certificate"
+            },
+            "data_description": {
+              "verify_ssl": "Turn this off if the Actual server uses HTTPS with a self-signed certificate."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "budget_not_found": "The API key has no access to this budget, or the budget was deleted.",
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication. Make sure that the API key exists and that Actual is version 26.12.0 or newer.",
+      "invalid_encryption_password": "The encryption password is not correct.",
+      "no_budgets": "The API key has no access to a budget.",
+      "unknown": "Unexpected error",
+      "unsupported_version": "The Actual server is too old. Update Actual to version 26.12.0 or newer to use API keys."
+    },
+    "abort": {
+      "already_configured": "Budget is already configured",
+      "reauth_successful": "Re-authentication was successful",
+      "reconfigure_successful": "Re-configuration was successful"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "account_balance": {
+        "name": "{account} balance"
+      },
+      "category_balance": {
+        "name": "{category} balance"
+      },
+      "category_budgeted": {
+        "name": "{category} budgeted"
+      },
+      "category_spent": {
+        "name": "{category} spent"
+      }
+    }
+  },
+  "exceptions": {
+    "budget_not_found": {
+      "message": "The API key has no access to the budget, or the budget was deleted."
+    },
+    "invalid_auth": {
+      "message": "Actual rejected the API key."
+    },
+    "invalid_encryption_password": {
+      "message": "The encryption password of the budget is not correct."
+    },
+    "update_failed": {
+      "message": "An error occurred while syncing the budget with Actual."
+    }
+  }
+}

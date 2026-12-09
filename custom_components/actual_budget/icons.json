@@ -1,0 +1,18 @@
+{
+  "entity": {
+    "sensor": {
+      "account_balance": {
+        "default": "mdi:bank"
+      },
+      "category_balance": {
+        "default": "mdi:wallet"
+      },
+      "category_budgeted": {
+        "default": "mdi:cash-plus"
+      },
+      "category_spent": {
+        "default": "mdi:cash-minus"
+      }
+    }
+  }
+}

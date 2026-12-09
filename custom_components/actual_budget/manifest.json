@@ -1,0 +1,22 @@
+{
+  "domain": "actual_budget",
+  "name": "Actual Budget",
+  "categories": [
+    "finance"
+  ],
+  "codeowners": [
+    "@joostlek"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
+  "documentation": "https://github.com/the-component-factory/actual_budget",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/the-component-factory/actual_budget/issues",
+  "requirements": [
+    "aioactualbudget==1.0.0"
+  ],
+  "version": "0.1.0"
+}
