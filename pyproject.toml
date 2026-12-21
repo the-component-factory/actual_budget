@@ -7,7 +7,7 @@ requires-python = ">=3.14.2"
 [dependency-groups]
 dev = [
     "aioactualbudget==1.0.0",
-    "mypy==2.4.1",
+    "mypy==2.5.0",
     "pytest-cov==7.1.0",
     "pytest-homeassistant==2026.12.3",
     "ruff==0.17.8",
